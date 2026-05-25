@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>与乙骨忧太对话</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="scene">
+    <!-- 背景 -->
+    <div class="background"></div>
+
+    <!-- 立绘容器:5 张图叠在一起,通过 active 类切换显示 -->
+    <div class="character">
+      <img src="/static/images/yuta_normal.png"  data-emotion="normal"  class="sprite active" alt="normal"  onerror="this.style.display='none'"/>
+      <img src="/static/images/yuta_happy.png"   data-emotion="happy"   class="sprite"        alt="happy"   onerror="this.style.display='none'"/>
+      <img src="/static/images/yuta_sad.png"     data-emotion="sad"     class="sprite"        alt="sad"     onerror="this.style.display='none'"/>
+      <img src="/static/images/yuta_shy.png"     data-emotion="shy"     class="sprite"        alt="shy"     onerror="this.style.display='none'"/>
+      <img src="/static/images/yuta_serious.png" data-emotion="serious" class="sprite"        alt="serious" onerror="this.style.display='none'"/>
+    </div>
+
+    <!-- 对白框 -->
+    <div class="dialogue-box">
+      <div class="name-tag">乙骨忧太</div>
+      <div class="dialogue-text" id="dialogueText">
+        （点击下方输入框,开始对话吧）
+      </div>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="input-bar">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="对乙骨说点什么...(Enter 发送)"
+        autocomplete="off"
+      />
+      <button id="sendBtn">发送</button>
+      <button id="resetBtn" title="清空对话">↻</button>
+    </div>
+
+    <!-- 当前情绪显示(调试用,可隐藏) -->
+    <div class="emotion-badge" id="emotionBadge">normal</div>
+
+    <!-- 隐藏的音频元素 -->
+    <audio id="voicePlayer"></audio>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
